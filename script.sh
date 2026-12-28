@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 mkvs2m4v() {
   # --- 1. KONTROLA ZÁVISLOSTÍ A MOŽNOSTÍ FFMPEG ---
   local cmd
