@@ -156,13 +156,16 @@ EOF
   local current_tmp=""
   local interrupted=0
 
+  # shellcheck disable=SC2317
   _mkvs2m4v_cleanup() {
     interrupted=1
     if [[ -n "$current_tmp" && -f "$current_tmp" ]]; then
       rm -f -- "$current_tmp"
-      echo -e "\nPrerušené: Dočasný súbor '$current_tmp' bol odstránený." >&2
+      printf '\nPrerušené: Dočasný súbor %q bol odstránený.\n' "$current_tmp" >&2
     fi
   }
+  trap '_mkvs2m4v_cleanup' INT TERM
+
   trap '_mkvs2m4v_cleanup' INT TERM
 
   local ok_count=0 skip_count=0 fail_count=0
