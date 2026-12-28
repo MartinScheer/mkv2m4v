@@ -259,11 +259,11 @@ EOF
       case "$acodec" in
         aac|ac3|eac3)
           echo "  -> Audio #$idx ($acodec): kopírujem (copy)"
-          audio_opts+=(-c:a:$out_a copy)
+          audio_opts+=("-c:a:${out_a}" copy)
           ;;
         *)
           echo "  -> Audio #$idx ($acodec): konvertujem na AAC 192k"
-          audio_opts+=(-c:a:$out_a aac -b:a:$out_a 192k)
+          audio_opts+=("-c:a:${out_a}" aac "-b:a:${out_a}" 192k)
           ;;
       esac
       ((out_a++))
